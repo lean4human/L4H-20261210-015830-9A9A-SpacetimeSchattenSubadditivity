@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a subsystem at time $0$ and $B$ a subsystem at time $t$. Take finite-dimensional complex Hilbert spaces with whole-system factorizations $H_A\\otimes H_{\\bar A}$ and $H_B\\otimes H_{\\bar B}$ at those times.",
+      "id": "finite-factorizations",
+      "lean_fragment": "∀ (a abar b bbar : Type) [Fintype a] [DecidableEq a] [Fintype abar] [DecidableEq abar]\n    [Fintype b] [DecidableEq b] [Fintype bbar] [DecidableEq bbar]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial matrix $\\rho$ is positive semidefinite with trace $1$, and $U$ satisfies $U^\\dagger U=I_{A\\bar A}$ and $UU^\\dagger=I_{B\\bar B}$.",
+      "id": "state-and-unitary",
+      "lean_fragment": "ρ.PosSemidef → ρ.trace = 1 → Uᴴ * U = 1 → U * Uᴴ = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spacetime density matrix $T_{AB}$ on $H_A\\otimes H_B$ is characterized by\n\n$$\\operatorname{Tr}\\bigl(T_{AB}(O_A\\otimes O_B)\\bigr)=\\operatorname{Tr}\\bigl(\\rho(O_A\\otimes I_{\\bar A})U^\\dagger(O_B\\otimes I_{\\bar B})U\\bigr).$$\n\nfor every pair of linear operators $O_A$ on $H_A$ and $O_B$ on $H_B$.",
+      "id": "ordered-correlation",
+      "lean_fragment": "(∀ (OA : Matrix a a ℂ) (OB : Matrix b b ℂ),\n      (T * (OA ⊗ₖ OB)).trace =\n        (ρ * (OA ⊗ₖ (1 : Matrix abar abar ℂ)) * Uᴴ *\n          (OB ⊗ₖ (1 : Matrix bbar bbar ℂ)) * U).trace) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state and evolution are fixed across the operator pairs in the defining identity. The two subsystems may differ in dimension.",
+      "id": "fixed-data",
+      "lean_fragment": "(ρ : Matrix (a × abar) (a × abar) ℂ) (U : Matrix (b × bbar) (a × abar) ℂ)\n    (T : Matrix (a × b) (a × b) ℂ) (p : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $p>1$, the Schatten $p$-norm is defined by\n\n$$\\|M\\|_p=\\left(\\operatorname{Tr}\\bigl((M^\\dagger M)^{p/2}\\bigr)\\right)^{1/p}.$$",
+      "id": "schatten-norm",
+      "lean_fragment": "RCLike.re\n    ((Matrix.isHermitian_mul_conjTranspose_self M.conjTranspose).cfc (· ^ (p / 2))).trace ^\n      (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symbols $\\operatorname{Tr}_A$ and $\\operatorname{Tr}_B$ trace out the indicated factors.",
+      "id": "partial-trace-a",
+      "lean_fragment": "fun j l => ∑ i : a, T (i, j) (i, l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The symbols $\\operatorname{Tr}_A$ and $\\operatorname{Tr}_B$ trace out the indicated factors.",
+      "id": "partial-trace-b",
+      "lean_fragment": "fun i k => ∑ j : b, T (i, j) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every such $T_{AB}$ and every real $p>1$?\n\n$$1+\\|T_{AB}\\|_p\\geq \\|\\operatorname{Tr}_A T_{AB}\\|_p+\\|\\operatorname{Tr}_B T_{AB}\\|_p.$$",
+      "id": "conjecture-inequality",
+      "lean_fragment": "1 < p →\n    SpacetimeSchattenSubadditivity.schattenNorm\n        (SpacetimeSchattenSubadditivity.partialTraceA T) p +\n      SpacetimeSchattenSubadditivity.schattenNorm\n        (SpacetimeSchattenSubadditivity.partialTraceB T) p ≤\n      1 + SpacetimeSchattenSubadditivity.schattenNorm T p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d7c650b3e5a45f191cf4abbbb7c29758a63815f",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full universal inequality for finite-dimensional subsystem factorizations, all admissible states and unitary evolutions, and every real exponent above one. The registered TrureTuring result supplies a refutation at exponent two.",
+      "credit": "Alexey Milekhin, Zofia Adamska and John Preskill state Conjecture 1 in arXiv:2502.12240v2, § IV item 9, Eq. (25). Audenaert proved the ordinary density matrix inequality cited as Theorem 1. TrureTuring provides the fixed Lean refutation.",
+      "motivation": "The conjecture asks whether the Schatten subadditivity inequality for ordinary density matrices extends to the spacetime density matrix encoding ordered correlations between two time-separated subsystems.",
+      "statement": "Let $A$ be a subsystem at time $0$ and $B$ a subsystem at time $t$. Take finite-dimensional complex Hilbert spaces with whole-system factorizations $H_A\\otimes H_{\\bar A}$ and $H_B\\otimes H_{\\bar B}$ at those times. Let $\\rho$ be a density matrix on the initial space and $U$ be a unitary from the initial space to the final space. The spacetime density matrix $T_{AB}$ on $H_A\\otimes H_B$ is characterized by\n\n$$\\operatorname{Tr}\\bigl(T_{AB}(O_A\\otimes O_B)\\bigr)=\\operatorname{Tr}\\bigl(\\rho(O_A\\otimes I_{\\bar A})U^\\dagger(O_B\\otimes I_{\\bar B})U\\bigr).$$\n\nfor every pair of linear operators $O_A$ on $H_A$ and $O_B$ on $H_B$. For real $p>1$, the Schatten $p$-norm is defined by\n\n$$\\|M\\|_p=\\left(\\operatorname{Tr}\\bigl((M^\\dagger M)^{p/2}\\bigr)\\right)^{1/p}.$$\n\nDoes the following inequality hold for every such $T_{AB}$ and every real $p>1$?\n\n$$1+\\|T_{AB}\\|_p\\geq \\|\\operatorname{Tr}_A T_{AB}\\|_p+\\|\\operatorname{Tr}_B T_{AB}\\|_p.$$",
+      "title": "Milekhin–Adamska–Preskill Conjecture 1 on Schatten subadditivity for spacetime density matrices"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化有限维子系统分解、所有满足条件的初态和酉演化以及任意实指数大于一时的全称不等式。已登记的 TrureTuring 声明给出指数二的完整否证。",
+      "credit": "Alexey Milekhin、Zofia Adamska 和 John Preskill 在 arXiv:2502.12240v2 第 IV 节第 9 项提出猜想 1（式 25）。Audenaert 是普通密度矩阵不等式的证明者，固定 Lean 否证来自 TrureTuring。",
+      "motivation": "该猜想考察普通密度矩阵的 Audenaert Schatten 范数次可加性是否也适用于描述不同时刻子系统有序关联的时空密度矩阵。",
+      "statement": "设 $A$ 是时刻 $0$ 的子系统，$B$ 是时刻 $t$ 的子系统。全系统在这两个时刻分别分解为有限维复希尔伯特空间 $H_A\\otimes H_{\\bar A}$ 和 $H_B\\otimes H_{\\bar B}$。设 $\\rho$ 是初始空间上的密度矩阵，$U$ 是从初始空间到末态空间的酉映射。$H_A\\otimes H_B$ 上的时空密度矩阵 $T_{AB}$ 由以下关系刻画\n\n$$\\operatorname{Tr}\\bigl(T_{AB}(O_A\\otimes O_B)\\bigr)=\\operatorname{Tr}\\bigl(\\rho(O_A\\otimes I_{\\bar A})U^\\dagger(O_B\\otimes I_{\\bar B})U\\bigr).$$\n\n其中 $O_A$ 和 $O_B$ 分别遍历 $H_A$ 和 $H_B$ 上的所有线性算子。对实数 $p>1$，Schatten $p$ 范数定义为\n\n$$\\|M\\|_p=\\left(\\operatorname{Tr}\\bigl((M^\\dagger M)^{p/2}\\bigr)\\right)^{1/p}.$$\n\n对每个这样的 $T_{AB}$ 和每个实数 $p>1$，下列不等式是否成立？\n\n$$1+\\|T_{AB}\\|_p\\geq \\|\\operatorname{Tr}_A T_{AB}\\|_p+\\|\\operatorname{Tr}_B T_{AB}\\|_p.$$",
+      "title": "Milekhin–Adamska–Preskill 猜想 1（时空密度矩阵的 Schatten 范数次可加性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015830-9A9A-SpacetimeSchattenSubadditivity",
+  "review_scope": {
+    "boundary_cases": "One-dimensional factors are allowed, so whole-system selections are covered. A trace-one state forces the initial total space to be nonempty and unitarity forces the final total space to be nonempty. The exponent ranges over finite real p strictly above one. Singular and non-Hermitian correlation matrices are included.",
+    "correspondence": {
+      "conclusion": "The sum of the Schatten norms of the two partial traces must be at most one plus the Schatten norm of the spacetime matrix, with a common exponent p.",
+      "correspondence": "The request English original and accepted content agree byte for byte with the frozen mathematical text. The Chinese translation has the same quantifier order, definitions and inequality. Target encodes the ordered trace and non-strict comparison directly.",
+      "definitions": "The four finite index types represent initial and final factor spaces. The correlation premise is the product-operator trace characterization. The two partial traces sum the appropriate repeated index and the norm uses spectral powers of Mᴴ M.",
+      "hypotheses": "A positive semidefinite trace-one initial state, a unitary between whole-system factorizations, a fixed matrix T satisfying the identity for every local operator pair, and a real exponent p > 1 are precisely the premises.",
+      "reviewer": "site-review-hGJqcaqPCGh7fjjoIvJtGYvqLt-S8rBtXoaSofmnSSI",
+      "scope": "This target uses finite-dimensional unitary evolution as in Eq. (4), corresponding to the fixed archive reading. The paper also mentions general quantum channels in § II after Eq. (5). A finite channel can be implemented by unitary dilation with complementary systems, which leaves the tested ordered correlations unchanged. Conjecture 2 and the long-time factorization question have independent goals.",
+      "source_statement": "arXiv:2502.12240v2 § IV item 9, Conjecture 1, Eq. (25), p. 4 with footnote a and § II Eqs. (4), (8), (9), p. 2. The frozen original statement reproduces the inequality and expands its ordered correlation definition."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib only. Matrix trace, Kronecker products, conjugate transpose, finite sums, Hermitian functional calculus and real powers express the target. The proof is a separate citation of the pinned upstream theorem and awaits CI.",
+    "domains": "Four finite index sets with decidable equality model arbitrary finite complex Hilbert factor spaces. The density, evolution, correlation matrix and local operators have precisely their respective product and factor matrix domains.",
+    "nonvacuity": "Choosing all four index types to be singletons and ρ, U, T to be scalar identity matrices satisfies the correlation identity for every pair and has equality in the conclusion. The fixed refutation module provides a nontrivial admissible instance at p = 2.",
+    "preparer": "site-publication-5d7c650b3e5a45f191cf4abbbb7c29758a63815f",
+    "reviewer": "site-review-hGJqcaqPCGh7fjjoIvJtGYvqLt-S8rBtXoaSofmnSSI",
+    "source_sha256": "aee8ef3e348868d8abfa03ce2fb9ce110b31c7aea5e4e0e4b1a18fedcd59fda5",
+    "target_digest": "661c1aa241e817e88102abe7faa2087f0fb7dc40b0d8c22e3582e49434059d3b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey Milekhin",
+      "Zofia Adamska",
+      "John Preskill"
+    ],
+    "locator": "§ IV, item 9, Conjecture 1, Eq. (25), printed and PDF p. 4. Footnote a on p. 4 defines the Schatten norm.",
+    "path": "README.md",
+    "prior_credit": "Milekhin, Adamska and Preskill pose the general inequality as Conjecture 1. Their Theorem 2 on p. 4 and Appendix D on p. 16 treat a special case with a pure uncorrelated initial complement. TrureTuring refutes the general conjecture at p = 2 in D5.S3.Quantum.Information.SpacetimeDensitySchattenSubadditivityRefutation.result at 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "revision": "5d7c650b3e5a45f191cf4abbbb7c29758a63815f",
+    "sha256": "aee8ef3e348868d8abfa03ce2fb9ce110b31c7aea5e4e0e4b1a18fedcd59fda5"
+  },
+  "source_digest": "aee8ef3e348868d8abfa03ce2fb9ce110b31c7aea5e4e0e4b1a18fedcd59fda5",
+  "sources": {
+    "README.md": {
+      "sha256": "aee8ef3e348868d8abfa03ce2fb9ce110b31c7aea5e4e0e4b1a18fedcd59fda5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix Kronecker ComplexOrder\n\nnoncomputable def SpacetimeSchattenSubadditivity.schattenNorm\n    {d : Type*} [Fintype d] [DecidableEq d] (M : Matrix d d ℂ) (p : ℝ) : ℝ :=\n  RCLike.re\n    ((Matrix.isHermitian_mul_conjTranspose_self M.conjTranspose).cfc (· ^ (p / 2))).trace ^\n      (1 / p)\n\nnoncomputable def SpacetimeSchattenSubadditivity.partialTraceA\n    {a b : Type*} [Fintype a] (T : Matrix (a × b) (a × b) ℂ) : Matrix b b ℂ :=\n  fun j l => ∑ i : a, T (i, j) (i, l)\n\nnoncomputable def SpacetimeSchattenSubadditivity.partialTraceB\n    {a b : Type*} [Fintype b] (T : Matrix (a × b) (a × b) ℂ) : Matrix a a ℂ :=\n  fun i k => ∑ j : b, T (i, j) (k, j)\n\n/-- Conjecture 1, Eq. (25), with the ordered correlation of Eqs. (4) and (9). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a abar b bbar : Type) [Fintype a] [DecidableEq a] [Fintype abar] [DecidableEq abar]\n    [Fintype b] [DecidableEq b] [Fintype bbar] [DecidableEq bbar]\n    (ρ : Matrix (a × abar) (a × abar) ℂ) (U : Matrix (b × bbar) (a × abar) ℂ)\n    (T : Matrix (a × b) (a × b) ℂ) (p : ℝ),\n    ρ.PosSemidef → ρ.trace = 1 → Uᴴ * U = 1 → U * Uᴴ = 1 →\n    (∀ (OA : Matrix a a ℂ) (OB : Matrix b b ℂ),\n      (T * (OA ⊗ₖ OB)).trace =\n        (ρ * (OA ⊗ₖ (1 : Matrix abar abar ℂ)) * Uᴴ *\n          (OB ⊗ₖ (1 : Matrix bbar bbar ℂ)) * U).trace) →\n    1 < p →\n    SpacetimeSchattenSubadditivity.schattenNorm\n        (SpacetimeSchattenSubadditivity.partialTraceA T) p +\n      SpacetimeSchattenSubadditivity.schattenNorm\n        (SpacetimeSchattenSubadditivity.partialTraceB T) p ≤\n      1 + SpacetimeSchattenSubadditivity.schattenNorm T p\n",
+    "state": "preparing",
+    "target_digest": "661c1aa241e817e88102abe7faa2087f0fb7dc40b0d8c22e3582e49434059d3b"
+  },
+  "target_id": "proposition"
+}
