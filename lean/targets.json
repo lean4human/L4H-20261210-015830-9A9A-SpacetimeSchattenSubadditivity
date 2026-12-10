@@ -24,6 +24,30 @@
           "value": "这个猜想检验普通密度矩阵满足的 Audenaert Schatten 范数不等式，能否推广到编码不同时刻子系统有序关联的时空密度矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "One-dimensional factors are allowed, so whole-system selections are covered. A trace-one state forces the initial total space to be nonempty and unitarity forces the final total space to be nonempty. The exponent ranges over finite real p strictly above one. Singular and non-Hermitian correlation matrices are included.",
+        "correspondence": {
+          "conclusion": "The sum of the Schatten norms of the two partial traces must be at most one plus the Schatten norm of the spacetime matrix, with a common exponent p.",
+          "correspondence": "The request English original and accepted content agree byte for byte with the frozen mathematical text. The Chinese translation has the same quantifier order, definitions and inequality. Target encodes the ordered trace and non-strict comparison directly.",
+          "definitions": "The four finite index types represent initial and final factor spaces. The correlation premise is the product-operator trace characterization. The two partial traces sum the appropriate repeated index and the norm uses spectral powers of Mᴴ M.",
+          "hypotheses": "A positive semidefinite trace-one initial state, a unitary between whole-system factorizations, a fixed matrix T satisfying the identity for every local operator pair, and a real exponent p > 1 are precisely the premises.",
+          "reviewer": "site-review-hGJqcaqPCGh7fjjoIvJtGYvqLt-S8rBtXoaSofmnSSI",
+          "scope": "This target uses finite-dimensional unitary evolution as in Eq. (4), corresponding to the fixed archive reading. The paper also mentions general quantum channels in § II after Eq. (5). A finite channel can be implemented by unitary dilation with complementary systems, which leaves the tested ordered correlations unchanged. Conjecture 2 and the long-time factorization question have independent goals.",
+          "source_statement": "arXiv:2502.12240v2 § IV item 9, Conjecture 1, Eq. (25), p. 4 with footnote a and § II Eqs. (4), (8), (9), p. 2. The frozen original statement reproduces the inequality and expands its ordered correlation definition."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib only. Matrix trace, Kronecker products, conjugate transpose, finite sums, Hermitian functional calculus and real powers express the target. The proof is a separate citation of the pinned upstream theorem and awaits CI.",
+        "domains": "Four finite index sets with decidable equality model arbitrary finite complex Hilbert factor spaces. The density, evolution, correlation matrix and local operators have precisely their respective product and factor matrix domains.",
+        "evidence": {
+          "audit_sha256": "93638e09e942176a7a421cce5e1e157a989c7c1878737e98f07cd9097b2201e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5fc22058e14d35a36943ac3e3c92234aebb1f5981000673f65792468787fd4b0"
+        },
+        "nonvacuity": "Choosing all four index types to be singletons and ρ, U, T to be scalar identity matrices satisfies the correlation identity for every pair and has equality in the conclusion. The fixed refutation module provides a nontrivial admissible instance at p = 2.",
+        "preparer": "site-publication-5d7c650b3e5a45f191cf4abbbb7c29758a63815f",
+        "reviewer": "site-review-hGJqcaqPCGh7fjjoIvJtGYvqLt-S8rBtXoaSofmnSSI",
+        "source_sha256": "aee8ef3e348868d8abfa03ce2fb9ce110b31c7aea5e4e0e4b1a18fedcd59fda5",
+        "target_digest": "661c1aa241e817e88102abe7faa2087f0fb7dc40b0d8c22e3582e49434059d3b"
+      },
       "source": {
         "authors": [
           "Alexey Milekhin",
@@ -36,7 +60,7 @@
         "revision": "5d7c650b3e5a45f191cf4abbbb7c29758a63815f",
         "sha256": "aee8ef3e348868d8abfa03ce2fb9ce110b31c7aea5e4e0e4b1a18fedcd59fda5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "661c1aa241e817e88102abe7faa2087f0fb7dc40b0d8c22e3582e49434059d3b"
     }
   }
