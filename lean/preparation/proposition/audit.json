@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One-dimensional complementary factors allow whole-system selections. Empty whole-system spaces cannot satisfy the trace-one premise.",
+      "clause": "finite-factorizations",
+      "conclusion": "The inequality is asserted for the spacetime density matrix on the product of the two selected factors.",
+      "definitions": "Complex matrices in orthonormal tensor-product bases represent the finite-dimensional Hilbert spaces H_A, H_B and both complementary spaces.",
+      "dependencies": "The product index types and Fintype instances support Kronecker products, matrix multiplication, and finite traces in Mathlib.",
+      "hypotheses": "The whole-system factorizations are related by the unitary in the next clause. Their total dimensions must agree, as follows from both unitary identities.",
+      "nonvacuity": "Nonempty singleton index types admit a trace-one scalar state and identity evolution, so the antecedents can hold.",
+      "quantifiers": "Four finite index types are universally quantified. The two time slices can have different subsystem and complement dimensions.",
+      "scope_and_credit": "Paper § II, p. 1–2, Eqs. (4), (8), (9) and § IV Conjecture 1 grant independent choices of A and B. The authors are Milekhin, Adamska and Preskill.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure and mixed states are included. No product-state or independence hypothesis is imposed on the initial state and its complement.",
+      "clause": "state-and-unitary",
+      "conclusion": "The state and evolution are admissible inputs to the ordered trace identity used in the conjectured inequality.",
+      "definitions": "PosSemidef and trace one represent a complex density matrix. The conjugate transpose Uᴴ expresses the adjoint of the evolution map.",
+      "dependencies": "Mathlib supplies the complex matrix positive-semidefinite predicate, trace, multiplication, identity and conjugate transpose.",
+      "hypotheses": "Both adjoint-product identities are required in the appropriate domains. Positivity and unit trace constrain only the initial matrix ρ.",
+      "nonvacuity": "The identity unitary and a scalar density matrix satisfy the premises. The fixed upstream example additionally uses nontrivial complements.",
+      "quantifiers": "The initial density matrix and unitary map are universally quantified on the respective initial and final whole-system product spaces.",
+      "scope_and_credit": "Paper Eq. (4) uses a density matrix and unitary. Theorem 2 and Appendix D impose a pure uncorrelated complement for a special case, absent from Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "T may be non-Hermitian and non-positive, as § II after Eq. (11) and § IV item 5 allow. No extra positivity or Hermiticity is imposed.",
+      "clause": "ordered-correlation",
+      "conclusion": "Equation (9) characterizes T because product matrix units span the matrix algebra and its trace pairing is nondegenerate. Taking both local operators as identity also yields trace one.",
+      "definitions": "Tensor products of the two local operators act on a × b. Each local observable is extended by the identity on its own complementary space on the right-hand side.",
+      "dependencies": "Mathlib Matrix.trace, matrix products, conjugate transpose and Kronecker products suffice to state the complete identity.",
+      "hypotheses": "The trace identity is a premise of the universally quantified implication. It fixes the ordering ρ, OA, U adjoint, OB, U of Eq. (4).",
+      "nonvacuity": "For the scalar example T = 1 gives the equality for every scalar operator pair. The fixed upstream witness also meets the equality for all operator pairs.",
+      "quantifiers": "For each fixed ρ, U and T, the correlation equality is required for every pair of complex square matrices OA and OB, with no restriction to Hermitian operators.",
+      "scope_and_credit": "Paper § II p. 2 Eqs. (4), (8), (9) fixes the ordered Wightman definition. The opposite ordering of Eq. (11) uses the adjoint and is a different object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Subsystems can coincide as physical degrees of freedom at two times, differ in size, or be the entire system at each time.",
+      "clause": "fixed-data",
+      "conclusion": "The correlation property and inequality apply to each single choice of admissible data and real exponent.",
+      "definitions": "T is indexed by the independent product a × b rather than either whole-system space. The evolution matrix maps a × abar to b × bbar.",
+      "dependencies": "Finite index type instances and complex matrix domains in Mathlib give the required well-typed linear maps.",
+      "hypotheses": "Only the whole-system dimensions are constrained by unitarity. The two chosen subsystem dimensions have no equality assumption.",
+      "nonvacuity": "The scalar instance satisfies this binder arrangement. The fixed result instantiates both subsystem types with Fin 2 and each complement with Fin 2 × Fin 2.",
+      "quantifiers": "The data ρ, U, T and real p appear before the universal quantifiers on OA and OB, preserving a single state and evolution across all pairs.",
+      "scope_and_credit": "Paper p. 1 and p. 2 expressly say the subsystems need not be the same size or related in any particular way. The frozen target follows the unitary formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular matrices with zero singular values are permitted. For p > 1 the positive real powers of zero are defined, and p = 2 gives the Hilbert–Schmidt norm.",
+      "clause": "schatten-norm",
+      "conclusion": "The trace of the positive spectral power is real and nonnegative. Taking RCLike.re and then the 1/p real power gives the stated Schatten p-norm.",
+      "definitions": "The Hermitian matrix used by cfc is Mᴴ times (Mᴴ)ᴴ, which equals Mᴴ M. Real powers p/2 act spectrally, matching the footnote, and the outside real power is 1/p.",
+      "dependencies": "Mathlib supplies Hermitian continuous functional calculus, real powers, trace and the real part of complex scalars. Target imports only Mathlib.",
+      "hypotheses": "The exponent premise 1 < p makes both powers positive. Mᴴ M is positive semidefinite even if M is a general complex matrix.",
+      "nonvacuity": "The norm applies to scalar identity matrices, zero matrices and the fixed witness with p = 2 without an invertibility condition.",
+      "quantifiers": "The norm is used at every real p greater than one on each finite complex square matrix, including T and both reduced matrices.",
+      "scope_and_credit": "Paper p. 4 footnote a gives the exact Schatten norm definition. Audenaert is credited for the ordinary density matrix inequality in Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the A dimension is one, the sum has a single term and the resulting matrix preserves the B matrix entries.",
+      "clause": "partial-trace-a",
+      "conclusion": "The left summand in the Lean conclusion is the Schatten norm of the B-space matrix obtained by tracing out A.",
+      "definitions": "The diagonal sum over the A index produces a matrix on B. The sum has the two A indices equal, and preserves both B indices.",
+      "dependencies": "Finite sums indexed by Fintype and complex matrix indexing are supplied by Mathlib with no additional physical assumptions.",
+      "hypotheses": "The definition uses only the finite A index set. For admissible T, Eq. (15) identifies this partial trace with the final reduced density matrix.",
+      "nonvacuity": "For unit scalar spaces the partial trace of the scalar T = 1 equals 1. The fixed upstream partialTraceLeft is the same diagonal-index sum.",
+      "quantifiers": "The partial trace over A is defined for each T on the finite product a × b, for all matrix indices j and l belonging to B.",
+      "scope_and_credit": "Paper p. 4 Eq. (15) and Conjecture 1 specify Tr_A T_AB explicitly. The operation removes A and retains B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the B dimension is one, the sum has a single term and the resulting matrix preserves the A matrix entries.",
+      "clause": "partial-trace-b",
+      "conclusion": "The second summand in the Lean conclusion is the Schatten norm of the A-space matrix obtained by tracing out B.",
+      "definitions": "The diagonal sum over the B index produces a matrix on A. The sum has the two B indices equal, and preserves both A indices.",
+      "dependencies": "Finite sums indexed by Fintype and complex matrix indexing are supplied by Mathlib with no additional physical assumptions.",
+      "hypotheses": "The definition uses only the finite B index set. For admissible T, Eq. (15) identifies this partial trace with the initial reduced density matrix.",
+      "nonvacuity": "For unit scalar spaces the partial trace of the scalar T = 1 equals 1. The fixed upstream partialTraceRight is the same diagonal-index sum.",
+      "quantifiers": "The partial trace over B is defined for each T on the finite product a × b, for all matrix indices i and k belonging to A.",
+      "scope_and_credit": "Paper p. 4 Eq. (15) and Conjecture 1 specify Tr_B T_AB explicitly. The operation removes B and retains A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint p = 1 and infinite exponent are outside the stated real domain. Whole-system, equal-dimension and unequal-subsystem cases are included.",
+      "clause": "conjecture-inequality",
+      "conclusion": "Paper Eq. (25) writes 1 + norm(T) ≥ norm(Tr_A T) + norm(Tr_B T). Lean expresses exactly this relation by reversing the sides and using ≤.",
+      "definitions": "The three real quantities use the same Schatten exponent, two from the partial traces and one from the full spacetime matrix.",
+      "dependencies": "The target uses only the local norm and partial-trace definitions and Mathlib. The proof candidate imports the fixed TrureTuring module separately.",
+      "hypotheses": "All previous antecedents are retained, with 1 < p and no further restriction on the initial complement, dimensions, or spectrum of T.",
+      "nonvacuity": "The premises have the scalar identity instance with equality. The fixed upstream result instantiates p = 2 and proves a strict violation, showing the universal target can be refuted.",
+      "quantifiers": "Every finite admissible choice of initial state, unitary evolution and spacetime density matrix is quantified together with every real p > 1.",
+      "scope_and_credit": "Milekhin, Adamska and Preskill pose the general conjecture in § IV item 9 p. 4. Theorem 2 is a special case. TrureTuring result at commit 127a4c4469f9961df7d842b65d95551a569210a7 refutes the general statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5fc22058e14d35a36943ac3e3c92234aebb1f5981000673f65792468787fd4b0",
+  "repository": "lean4human/L4H-20261210-015830-9A9A-SpacetimeSchattenSubadditivity",
+  "reviewer_operation": "site-review-hGJqcaqPCGh7fjjoIvJtGYvqLt-S8rBtXoaSofmnSSI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement, definitions and assumptions were checked against the paper in § II Eqs. (4), (8), (9) and § IV Eq. (15), Conjecture 1 Eq. (25), footnote a, and the limits of Theorem 2. All mathematical obligations are covered by the eight anchored clauses: finite factorization, density and unitary premises, ordered trace identity, fixed data, Schatten norm, both partial traces and the inequality for every real p > 1. The source defines T by all ordered products and permits independent subsystems. The target also permits non-Hermitian T and arbitrary initial system-complement correlation. The accepted bilingual content matches the actual publication request, and the three display formulas in each language agree with the frozen manuscript. The distinct conjectures and research directions in the paper and archive are recorded in the independent review evidence. The theorem in the fixed TrureTuring module negates the same universal claim.",
+  "source_digest": "aee8ef3e348868d8abfa03ce2fb9ce110b31c7aea5e4e0e4b1a18fedcd59fda5",
+  "target_id": "proposition"
+}
